@@ -696,6 +696,16 @@ def start_server(col):
 
 
 # ------------------------------------------------------------------ menu bar ---
+def hide_dock_icon():
+    """Make this a menu-bar-only app (no Dock icon, no rocket)."""
+    try:
+        from AppKit import NSApplication, NSApplicationActivationPolicyAccessory
+        NSApplication.sharedApplication().setActivationPolicy_(
+            NSApplicationActivationPolicyAccessory)
+    except Exception:
+        pass
+
+
 def run_menubar(col):
     import rumps
 
@@ -728,6 +738,9 @@ def run_menubar(col):
 
         @rumps.timer(INTERVAL)
         def tick(self, _):
+            if not getattr(self, "_hidden", False):
+                self._hidden = True
+                hide_dock_icon()          # again, in case the first call was too early
             if col.status.startswith("error"):
                 self.title = "⚠︎ NetUsage"
             elif col.status == "ok":
@@ -754,6 +767,7 @@ def run_menubar(col):
             except Exception:
                 pass
 
+    hide_dock_icon()
     NetUsageApp().run()
 
 
