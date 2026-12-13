@@ -1,0 +1,20 @@
+# Python virtual environment and caches
+netusage-env/
+__pycache__/
+*.pyc
+
+# Your personal usage data and runtime files (don't publish these)
+usage.db
+usage.db-*
+usage.db.damaged-*
+backups/
+icons/
+settings.json
+notice.json
+last_reset
+netusage.log
+netusage.pid
+
+# Built app and macOS
+NetUsage.app/
+.DS_Store
