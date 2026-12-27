@@ -2051,19 +2051,21 @@ input[type=search]{width:130px}
 
 /* panels */
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);margin-bottom:14px}
-.panel>h2{font-size:12px;font-weight:600;margin:0;padding:10px 14px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.panel>h2 .sub{color:var(--mut);font-weight:400}
+.panel>h2{font-size:14px;font-weight:600;margin:0;padding:10px 14px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.panel>h2 .sub{color:var(--mut);font-weight:400;font-size:12.5px}
 .pad{padding:10px 14px 12px}
 
 /* overview */
 .overview{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr 1fr}
 .ov{padding:12px 16px;border-left:1px solid var(--line);min-width:0}
 .ov:first-child{border-left:0}
-.ov h3{margin:0 0 6px;font-size:12px;font-weight:500;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ov h3{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .kv{display:flex;justify-content:space-between;gap:8px;align-items:baseline;line-height:1.7}
 .kv span{color:var(--mut)}
 .kv b{font-weight:600;font-size:14px}
+.kv.tot{border-top:1px solid var(--line);margin-top:3px;padding-top:3px}
+.kv.tot span{color:var(--ink);font-weight:500}
 .now .kv b{font-size:15px}
 .ar{display:inline-block;width:14px;font-weight:600}
 .ar.d{color:var(--down)} .ar.u{color:var(--up)}
@@ -2158,7 +2160,7 @@ body.inSettings .dashonly{display:none!important}
 .saved{margin-left:auto;color:var(--mut);font-size:12px}
 .saved.err{color:#d1342b}
 .group{margin-bottom:18px}
-.group>h2{font-size:12px;font-weight:600;color:var(--mut);margin:0 0 6px 4px}
+.group>h2{font-size:13.5px;font-weight:600;color:var(--mut);margin:0 0 6px 4px}
 .sbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
 .srow{display:flex;align-items:center;gap:14px;padding:10px 14px;border-top:1px solid var(--line)}
 .sbox>.srow:first-child{border-top:0}
@@ -2227,16 +2229,20 @@ input[type=number]{width:84px;text-align:right}
     </div>
     <div class="ov"><h3><i class="dot" style="background:var(--ink);opacity:.55"></i>Total</h3>
       <div class="kv"><span>Download</span><b class="n" id="t-d">–</b></div>
-      <div class="kv"><span>Upload</span><b class="n" id="t-u">–</b></div></div>
+      <div class="kv"><span>Upload</span><b class="n" id="t-u">–</b></div>
+      <div class="kv tot"><span>Total</span><b class="n" id="t-t">–</b></div></div>
     <div class="ov"><h3><i class="dot" style="background:var(--net)"></i>Internet</h3>
       <div class="kv"><span>Download</span><b class="n" id="i-d">–</b></div>
-      <div class="kv"><span>Upload</span><b class="n" id="i-u">–</b></div></div>
+      <div class="kv"><span>Upload</span><b class="n" id="i-u">–</b></div>
+      <div class="kv tot"><span>Total</span><b class="n" id="i-t">–</b></div></div>
     <div class="ov"><h3><i class="dot" style="background:var(--loc)"></i>Local network</h3>
       <div class="kv"><span>Download</span><b class="n" id="l-d">–</b></div>
-      <div class="kv"><span>Upload</span><b class="n" id="l-u">–</b></div></div>
+      <div class="kv"><span>Upload</span><b class="n" id="l-u">–</b></div>
+      <div class="kv tot"><span>Total</span><b class="n" id="l-t">–</b></div></div>
     <div class="ov" title="Traffic from connections that closed between samples, or with no fixed remote address. It can't be tied to a site."><h3><i class="dot" style="background:var(--oth)"></i>Unattributed</h3>
       <div class="kv"><span>Download</span><b class="n" id="o-d">–</b></div>
-      <div class="kv"><span>Upload</span><b class="n" id="o-u">–</b></div></div>
+      <div class="kv"><span>Upload</span><b class="n" id="o-u">–</b></div>
+      <div class="kv tot"><span>Total</span><b class="n" id="o-t">–</b></div></div>
   </div>
 </section>
 
@@ -2542,6 +2548,8 @@ function render(d){
   $('#i-d').textContent=fmt(t.internet_down);$('#i-u').textContent=fmt(t.internet_up);
   $('#l-d').textContent=fmt(t.local_down);$('#l-u').textContent=fmt(t.local_up);
   $('#o-d').textContent=fmt(t.other_down);$('#o-u').textContent=fmt(t.other_up);
+  $('#t-t').textContent=fmt(t.down+t.up);$('#i-t').textContent=fmt(t.internet_down+t.internet_up);
+  $('#l-t').textContent=fmt(t.local_down+t.local_up);$('#o-t').textContent=fmt(t.other_down+t.other_up);
   chart(d.chart);
   if(st.pin)loadPin();else $('#pin').hidden=true;
 
